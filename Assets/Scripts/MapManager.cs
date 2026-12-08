@@ -14,6 +14,10 @@ public class MapManager : MonoBehaviour
     [SerializeField]
     private GameObject playerPrefabs;
 
+    [SerializeField]
+    private AreaExit[] areaExits;
+    public AreaExit[] AreaExits { get { return areaExits; } }
+
     public static MapManager instance;
 
     void Awake()
@@ -24,6 +28,9 @@ public class MapManager : MonoBehaviour
             GeneratePlayer();
         else
             player = FindPlayer();
+
+        if (Settings.isWarping)
+            MovePlayerToSpawnPoint();
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -49,5 +56,12 @@ public class MapManager : MonoBehaviour
         player = playerObj.GetComponent<Player>();
 
         Settings.isNewGame = false;
+    }
+
+    private void MovePlayerToSpawnPoint()
+    {
+        int id = Settings.enterPointId;
+        player.transform.position = areaExits[id].SpawnPoint.transform.position;
+        Settings.isWarping = false;
     }
 }
