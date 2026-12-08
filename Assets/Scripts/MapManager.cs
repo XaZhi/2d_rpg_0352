@@ -11,13 +11,19 @@ public class MapManager : MonoBehaviour
     private Tilemap theMap;
     public Tilemap TheMap { get { return theMap; } }
 
+    [SerializeField]
+    private GameObject playerPrefabs;
+
     public static MapManager instance;
 
     void Awake()
     {
         instance = this;
 
-        player = FindPlayer();
+        if (Settings.isNewGame)
+            GeneratePlayer();
+        else
+            player = FindPlayer();
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -35,5 +41,13 @@ public class MapManager : MonoBehaviour
     public Player FindPlayer()
     {
         return FindAnyObjectByType<Player>();
+    }
+
+    private void GeneratePlayer()
+    {
+        GameObject playerObj = Instantiate(playerPrefabs);
+        player = playerObj.GetComponent<Player>();
+
+        Settings.isNewGame = false;
     }
 }
