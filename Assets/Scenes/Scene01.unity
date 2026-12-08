@@ -10712,6 +10712,11 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!4 &1668088917 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1343016153055724119, guid: 407f5afe0c4c3ac47b66dfc90e16b72d, type: 3}
+  m_PrefabInstance: {fileID: 3911405198100311758}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1852018049
 GameObject:
   m_ObjectHideFlags: 0
@@ -11276,7 +11281,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 844909783045511996, guid: 98751902b90e90847b43f5c222831c06, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3787802375752301369, guid: 98751902b90e90847b43f5c222831c06, type: 3}
       propertyPath: m_LocalPosition.x
@@ -11318,9 +11323,13 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4311172122583965625, guid: 98751902b90e90847b43f5c222831c06, type: 3}
+      propertyPath: target
+      value: 
+      objectReference: {fileID: 1668088917}
     - target: {fileID: 7539228610431429033, guid: 98751902b90e90847b43f5c222831c06, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
